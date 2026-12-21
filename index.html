@@ -313,8 +313,8 @@
         <p class="text-xs sm:text-sm text-ink/70 mt-3">Klik setiap foto untuk melihat lebih dekat ya 💕</p>
       </div>
 
-      <!-- Grid Polaroid 5 Foto -->
-      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-start">
+      <!-- Grid Polaroid 4 Foto -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-3xl mx-auto items-start">
         <!-- Diisi otomatis oleh JavaScript -->
       </div>
     </section>
@@ -331,20 +331,20 @@
 
       <div class="max-w-md mx-auto bg-white/90 rounded-3xl p-4 sm:p-5 gold-border shadow-xl">
         <div class="relative rounded-2xl overflow-hidden bg-blush aspect-[9/16] max-h-[520px] mx-auto flex items-center justify-center border border-roseSoft/30">
-          <!-- Video utama: video_1.mp4 -->
+          <!-- Video utama: VID-20261221-WA0031.mp4 -->
           <video id="memory-video" class="w-full h-full object-cover" controls playsinline preload="metadata">
-            <source src="video_1.mp4" type="video/mp4" />
+            <source src="VID-20261221-WA0031.mp4" type="video/mp4" />
             Browser kamu tidak mendukung pemutar video HTML5.
           </video>
 
-          <!-- Fallback elegan jika file lokal video_1.mp4 belum diletakkan satu folder -->
+          <!-- Fallback elegan jika file lokal VID-20261221-WA0031.mp4 gagal dimuat -->
           <div id="video-fallback" class="hidden absolute inset-0 bg-gradient-to-br from-blush via-white to-roseSoft/20 flex flex-col items-center justify-center text-center p-6">
             <div class="w-16 h-16 rounded-full bg-white gold-border flex items-center justify-center text-3xl shadow-md mb-4">
               🎬
             </div>
             <h3 class="font-serif text-lg font-semibold text-roseDeep mb-2">Video Kenangan</h3>
             <p class="text-xs text-ink/75 leading-relaxed mb-4">
-              Letakkan file <code class="bg-roseSoft/20 px-1.5 py-0.5 rounded text-roseDeep font-medium">video_1.mp4</code> satu folder dengan file HTML ini, atau pilih video langsung dari perangkatmu.
+              Letakkan file <code class="bg-roseSoft/20 px-1.5 py-0.5 rounded text-roseDeep font-medium">VID-20261221-WA0031.mp4</code> satu folder dengan file HTML ini, atau pilih video langsung dari perangkatmu.
             </p>
             <label class="cursor-pointer px-5 py-2 rounded-full bg-roseDeep text-white text-xs font-medium shadow hover:scale-105 transition">
               Pilih Video Lokal
@@ -506,38 +506,32 @@
        ====================================================== -->
   <script>
     /* ----------------------------------------------------
-       1. DATA GALERI 5 FOTO SAFFA (UTUN)
+       1. DATA GALERI 4 FOTO SAFFA (UTUN)
        ---------------------------------------------------- */
     const photos = [
       {
-        src: '1000921997.jpg',
+        src: 'IMG-20261221-WA0027.jpg',
         caption: 'Kolase manis dengan senyum lembut',
         rotate: '-rotate-2',
         fallback: 'https://placehold.co/600x800/fce4ec/b5567c?text=Saffa+1%0AKolase+Manis'
       },
       {
-        src: '1000922082.jpg',
+        src: 'IMG-20261221-WA0028.jpg',
         caption: 'Tatapan teduh yang selalu bikin kangen',
         rotate: 'rotate-1',
-        fallback: 'https://placehold.co/600x800/fdf2f6/b5567c?text=Saffa+2%0ATatapan+Teduh'
+        fallback: 'https://placehold.co/600x800/fdf2f6/b5567c?text=Saffa+2%0AJilbab+Putih'
       },
       {
-        src: '1000922086.jpg',
-        caption: 'Sisi kocak & gemesin dengan filter kumis',
+        src: 'IMG-20261221-WA0029.jpg',
+        caption: 'Sisi kocak & gemesin dengan filter topi',
         rotate: '-rotate-1',
-        fallback: 'https://placehold.co/600x800/f9d5e2/4a2c38?text=Saffa+3%0AKocak+%26+Gemesin'
+        fallback: 'https://placehold.co/600x800/f9d5e2/4a2c38?text=Saffa+3%0ALucu+Pakai+Topi'
       },
       {
-        src: '1000922090.jpg',
-        caption: 'Cahaya senja yang bikin makin bersinar',
+        src: 'IMG-20261221-WA0030.jpg',
+        caption: 'Momen manis estetik yang bikin makin bersinar',
         rotate: 'rotate-2',
-        fallback: 'https://placehold.co/600x800/fff5f8/d4af37?text=Saffa+4%0ACahaya+Senja'
-      },
-      {
-        src: '1000922094.jpg',
-        caption: 'Queen of my heart dengan mahkota pink & pose lucu',
-        rotate: '-rotate-1',
-        fallback: 'https://placehold.co/600x800/fce4ec/b5567c?text=Saffa+5%0AQueen+of+My+Heart'
+        fallback: 'https://placehold.co/600x800/fff5f8/d4af37?text=Saffa+4%0AMomen+Estetik'
       }
     ];
 
@@ -545,7 +539,7 @@
     const galleryGrid = document.getElementById('gallery-grid');
     photos.forEach((photo, index) => {
       const card = document.createElement('div');
-      card.className = `polaroid ${photo.rotate} ${index === 4 ? 'sm:col-span-2 sm:max-w-xs sm:mx-auto lg:col-span-1 lg:max-w-none' : ''}`;
+      card.className = `polaroid ${photo.rotate}`;
       card.innerHTML = `
         <div class="w-full aspect-[3/4] rounded-xl overflow-hidden bg-blush mb-3">
           <img
